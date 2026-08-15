@@ -383,7 +383,7 @@ operation:
 | Tool               | `type` / `action` values                                                                                                                                     |
 |--------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `whatsapp_send`    | `text`, `image`, `video`, `audio`, `document`, `sticker`, `location`, `contact`, `poll`, `link`, `forward`                                                    |
-| `whatsapp_message` | `react`, `edit`, `revoke`, `delete`, `mark_read`, `star`, `unstar`, `download_media`                                                                          |
+| `whatsapp_message` | `react`, `edit`, `revoke`, `delete`, `mark_read`, `mark_played`, `star`, `unstar`, `download_media`                                                            |
 | `whatsapp_chat`    | `list_chats`, `list_contacts`, `get_messages`, `archive`                                                                                                      |
 | `whatsapp_group`   | `create`, `join_with_link`, `leave`, `info`, `participants`, `add_participants`, `remove_participants`, `promote`, `demote`, `invite_link`, `set_name`, `set_topic`, `set_settings`, `join_requests`, `manage_join_requests` |
 | `whatsapp_app`     | `status`, `login_qr`, `login_code`, `logout`, `reconnect`                                                                                                     |
@@ -605,6 +605,7 @@ You can fork or edit this source code !
 | ✅       | Delete Message                         | POST   | /message/:message_id/delete         |
 | ✅       | Edit Message                           | POST   | /message/:message_id/update         |
 | ✅       | Read Message (DM)                      | POST   | /message/:message_id/read           |
+| ✅       | Played Message (audio/voice)           | POST   | /message/:message_id/played         |
 | ✅       | Star Message                           | POST   | /message/:message_id/star           |
 | ✅       | Unstar Message                         | POST   | /message/:message_id/unstar         |
 | ✅       | Download Message Media                 | GET    | /message/:message_id/download       |

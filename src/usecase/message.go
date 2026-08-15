@@ -64,6 +64,40 @@ func (service serviceMessage) MarkAsRead(ctx context.Context, request domainMess
 	return response, nil
 }
 
+func (service serviceMessage) MarkAsPlayed(ctx context.Context, request domainMessage.MarkAsPlayedRequest) (response domainMessage.GenericResponse, err error) {
+	if err = validations.ValidateMarkAsPlayed(ctx, request); err != nil {
+		return response, err
+	}
+
+	client := whatsapp.ClientFromContext(ctx)
+	if client == nil {
+		return response, pkgError.ErrWaCLI
+	}
+
+	dataWaRecipient, err := utils.ValidateJidWithLogin(client, request.Phone)
+	if err != nil {
+		return response, err
+	}
+
+	ids := []types.MessageID{request.MessageID}
+	// ReceiptTypePlayed sends the blue "played" mark used for voice notes / audio.
+	if err = client.MarkRead(ctx, ids, time.Now(), dataWaRecipient, *client.Store.ID, types.ReceiptTypePlayed); err != nil {
+		return response, err
+	}
+
+	logrus.Info(map[string]any{
+		"phone":      request.Phone,
+		"message_id": request.MessageID,
+		"chat":       dataWaRecipient.String(),
+		"sender":     client.Store.ID.String(),
+		"receipt":    "played",
+	})
+
+	response.MessageID = request.MessageID
+	response.Status = fmt.Sprintf("Mark as played success %s", request.MessageID)
+	return response, nil
+}
+
 func (service serviceMessage) ReactMessage(ctx context.Context, request domainMessage.ReactionRequest) (response domainMessage.GenericResponse, err error) {
 	if err = validations.ValidateReactMessage(ctx, request); err != nil {
 		return response, err

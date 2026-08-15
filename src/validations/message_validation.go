@@ -19,7 +19,19 @@ func ValidateMarkAsRead(ctx context.Context, request domainMessage.MarkAsReadReq
 	}
 
 	return nil
+}
 
+func ValidateMarkAsPlayed(ctx context.Context, request domainMessage.MarkAsPlayedRequest) error {
+	err := validation.ValidateStructWithContext(ctx, &request,
+		validation.Field(&request.MessageID, validation.Required),
+		validation.Field(&request.Phone, validation.Required),
+	)
+
+	if err != nil {
+		return pkgError.ValidationError(err.Error())
+	}
+
+	return nil
 }
 
 func ValidateRevokeMessage(ctx context.Context, request domainMessage.RevokeRequest) error {
